@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;
+background:url("background.jpg") center/cover no-repeat;
+font-family:Montserrat,sans-serif;position:relative}
+body::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
+.container{position:relative;z-index:2;width:90%;max-width:700px;text-align:center;animation:fade 1.4s}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-family:"Cormorant Garamond",serif;font-size:72px;color:#fff;margin-bottom:35px}
+p{color:#fff;font-size:27px;font-weight:300;line-height:1.7;margin-bottom:22px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+button{margin-top:45px;padding:18px 55px;border:none;border-radius:60px;background:linear-gradient(180deg,#b12731,#7d151d);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 0 35px rgba(177,39,49,.55);transition:.35s}
+button:hover{transform:scale(1.05);box-shadow:0 0 55px rgba(177,39,49,.8)}
+footer{margin-top:45px;font-size:18px;color:#fff;opacity:.85}
+.petal{position:absolute;top:-50px;width:18px;height:18px;background:#d41d33;border-radius:80% 0 80% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-80px) rotate(0deg)}100%{transform:translateY(110vh) translateX(80px) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Привет.</h1>
+<p>Если ты сейчас это читаешь,<br>значит цветы уже у тебя.</p>
+<p>Мне захотелось сделать для тебя<br>небольшой сюрприз.</p>
+<p>Надеюсь, он подарит тебе улыбку.</p>
+<button onclick="video()">Открыть видео</button>
+<footer>Хорошего тебе дня 🌹</footer>
+</div>
+<script>
+function video(){
+document.body.style.transition="1s";
+document.body.style.opacity="0";
+setTimeout(()=>{location.href="https://youtube.com/shorts/jSyFu8rcn4M?si=WirsZw_R01PTLP90";},900);}
+for(let i=0;i<45;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(6+Math.random()*7)+"s";
+p.style.animationDelay=Math.random()*6+"s";
+p.style.transform="scale("+(0.7+Math.random())+")";
+document.body.appendChild(p);}
+</script>
+</body>
+</html>
